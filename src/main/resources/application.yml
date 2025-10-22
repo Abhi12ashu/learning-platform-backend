@@ -2,46 +2,38 @@ spring:
   application:
     name: learning-platform
   profiles:
-    active: dev # Activates the 'dev' profile by default
+    active: prod
 ---
 spring:
   config:
     activate:
-      on-profile: dev # Configuration specific to the 'dev' profile
+      on-profile: prod
 
-  # Database Configuration
+  # Database Configuration for Railway
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/learning_platform?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: springstudent
-    password: ASHUabhi@12
+    url: jdbc:mysql://${MYSQLHOST}:${MYSQLPORT}/${MYSQLDATABASE}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${MYSQLUSER}
+    password: ${MYSQLPASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   # JPA / Hibernate Configuration
   jpa:
     hibernate:
-      ddl-auto: update # Automatically update the database schema
+      ddl-auto: update
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
-        show_sql: true
-    show-sql: true # Log the SQL queries
+    show-sql: false
 
 # Custom Application Properties (JWT)
 app:
   jwt:
-    secret: your-super-secret-key-which-should-be-very-long-and-secure-for-jwt-tokens-make-it-at-least-64-characters
-    expiration: 86400000 # 24 hours in milliseconds
-
-# Logging Configuration
-logging:
-  level:
-    com.learnhub: DEBUG # Set package logging to DEBUG
-    org.springframework.security: DEBUG
-    org.hibernate.SQL: DEBUG
+    secret: ${JWT_SECRET:your-super-secret-key-which-should-be-very-long-and-secure-for-jwt-tokens-make-it-at-least-64-characters}
+    expiration: 86400000
 
 # Server Configuration
 server:
-  port: 8080
+  port: ${PORT:8080}
   servlet:
-    context-path: /api # Global prefix for all controller endpoints
+    context-path: /api

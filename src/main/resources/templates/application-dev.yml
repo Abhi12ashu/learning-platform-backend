@@ -1,0 +1,22 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  # Local Database Configuration
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/learning_platform?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: springstudent
+    password: ASHUabhi@12
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.learnhub: DEBUG
+    org.springframework.security: DEBUG
