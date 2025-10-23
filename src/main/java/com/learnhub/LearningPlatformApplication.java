@@ -24,7 +24,11 @@ public class LearningPlatformApplication {
         
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
+        
+        // ALLOW BOTH LOCALHOST AND NETLIFY DOMAINS
         config.addAllowedOrigin("http://localhost:3000");
+        config.addAllowedOrigin("https://cool-twilight-1fe480.netlify.app");
+        
         config.addAllowedHeader("*");
         config.addAllowedMethod("*");
         config.setMaxAge(3600L);
